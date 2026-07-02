@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Jack's · Sabor que nos une 🌽 | Yahualica, Jalisco</title>
 <meta name="description" content="Jack's — elotes, dorilocos, sabriloka, cacahuate loko, raspados, botanas y más en Yahualica, Jalisco. Cotiza tu barra para eventos. Servicio a domicilio." />
-<meta name="theme-color" content="#FFC916" />
+<meta name="theme-color" content="#14100b" />
 <meta property="og:title" content="Jack's · Sabor que nos une 🌽" />
 <meta property="og:description" content="Elotes, dorilocos, raspados y botanas en Yahualica, Jalisco. Cotiza tu barra para eventos 🎉" />
+<meta property="og:image" content="images/hero.jpg" />
 <meta property="og:type" content="website" />
 <link rel="icon" href="images/logo.png" />
 <link rel="apple-touch-icon" href="images/logo.png" />
@@ -40,14 +41,16 @@
   </a>
   <nav class="nav-links">
     <a href="#menu">Menú</a>
+    <a href="#galeria">Galería</a>
     <a href="#eventos">Eventos</a>
     <a href="#ubicacion">Dónde estamos</a>
     <a href="#agendar" class="nav-cta">Cotizar 🎉</a>
   </nav>
 </header>
 
-<!-- HERO -->
+<!-- HERO con foto de entrada (imagen 20) -->
 <section class="hero" id="inicio">
+  <div class="hero-bg" style="background-image:url('images/hero.jpg')" aria-hidden="true"></div>
   <div class="hero-inner">
     <img src="images/logo.png" alt="Logo Jack's — elote mascota" class="hero-logo" />
     <div class="hero-tag">🔥 Lunes a sábado · Yahualica, Jal.</div>
@@ -62,7 +65,6 @@
       <a href="#menu" class="btn btn-ghost">Ver el menú 🌽</a>
     </div>
   </div>
-  <div class="wave" aria-hidden="true"></div>
 </section>
 
 <!-- MARQUEE -->
@@ -72,6 +74,12 @@
     <span>ELOTES 🌽</span><span>DORILOCOS 🌶️</span><span>SABRILOKA 🥔</span><span>CACAHUATE LOKO 🥜</span><span>RASPADOS 🧊</span><span>DIABLITOS 😈</span><span>BULDAK 🍜</span><span>BOTANAS 🧀</span><span>BEBIDAS 🥤</span>
   </div>
 </div>
+
+<!-- TIRA DE FOTOS (banda con parallax de nachos) -->
+<section class="band" style="background-image:url('images/nachos.jpg')" aria-hidden="true">
+  <div class="band-tint"></div>
+  <p class="band-text">Hecho al momento 🔥</p>
+</section>
 
 <!-- MENU -->
 <section class="section" id="menu">
@@ -190,8 +198,32 @@
   </div>
 </section>
 
+<!-- GALERIA -->
+<section class="section galeria-sec" id="galeria">
+  <div class="section-head reveal">
+    <h2 class="section-title">La casa de Jack's 📸</h2>
+    <p class="section-desc">Un vistazo a lo que te espera en el local.</p>
+  </div>
+  <div class="galeria">
+    <figure class="g-item reveal g-tall"><img src="images/nachos.jpg" alt="Dorilocos preparados" loading="lazy" /><figcaption>Dorilocos al momento</figcaption></figure>
+    <figure class="g-item reveal"><img src="images/cacahuates.jpg" alt="Cacahuates de sabores" loading="lazy" /><figcaption>Cacahuate loko de sabores</figcaption></figure>
+    <figure class="g-item reveal"><img src="images/estante.jpg" alt="Estante de sabritas y botanas" loading="lazy" /><figcaption>Sabritas & importados</figcaption></figure>
+    <figure class="g-item reveal g-wide"><img src="images/mesa.jpg" alt="Mesa Jack's con productos" loading="lazy" /><figcaption>Sabor que nos une</figcaption></figure>
+    <figure class="g-item reveal"><img src="images/salsas.jpg" alt="Salsas caseras de Jack's" loading="lazy" /><figcaption>Salsas de la casa</figcaption></figure>
+    <figure class="g-item reveal"><img src="images/flatlay.jpg" alt="Variedad de botanas" loading="lazy" /><figcaption>Pura botana buena</figcaption></figure>
+  </div>
+
+  <!-- Reel de Instagram -->
+  <div class="reel-wrap reveal">
+    <h3 class="reel-title">🎬 Míranos en acción</h3>
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DaLYIA6Cksl/?utm_source=ig_embed" data-instgrm-version="14" style="margin:0 auto;max-width:400px;width:100%"></blockquote>
+    <a class="btn btn-ghost small" href="https://www.instagram.com/jacksyahualica/" target="_blank" rel="noopener">Ver más en Instagram 📲</a>
+  </div>
+</section>
+
 <!-- EVENTOS / CATERING -->
-<section class="section catering" id="eventos">
+<section class="section catering" id="eventos" style="background-image:url('images/dorilocos.jpg')">
+  <div class="catering-tint"></div>
   <div class="catering-inner">
     <div class="catering-text reveal">
       <div class="hero-tag dark">🎉 Lo que nos hace especiales</div>
@@ -204,14 +236,6 @@
         <li><span>✅</span> Cotización y servicio a domicilio por WhatsApp</li>
       </ul>
       <a href="#agendar" class="btn btn-primary">Cotizar mi barra 🎊</a>
-    </div>
-    <div class="catering-visual reveal">
-      <div class="photo-frame">
-        <img src="images/dorilocos.jpg" alt="Dorilocos preparados de Jack's" />
-      </div>
-      <span class="orbit orbit1">🎊</span>
-      <span class="orbit orbit2">🌶️</span>
-      <span class="orbit orbit3">🥜</span>
     </div>
   </div>
 </section>
@@ -311,6 +335,7 @@
 <!-- Contenedor confeti -->
 <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
+<script async src="https://www.instagram.com/embed.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
