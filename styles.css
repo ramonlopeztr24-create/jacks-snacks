@@ -1,0 +1,193 @@
+/* ===== Jack's — paleta amarillo elote ===== */
+:root{
+  --amarillo: #FFC916;
+  --amarillo-claro: #FFE27A;
+  --amarillo-suave: #FFF3C9;
+  --naranja: #FF9A17;
+  --crema: #FFFBEF;
+  --carbon: #2B2118;
+  --carbon-soft: #574733;
+  --rosa: #E6187E;          /* acento del menú original */
+  --sombra: 0 14px 34px rgba(150,105,0,.18);
+  --radio: 22px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Fredoka",system-ui,sans-serif;
+  color:var(--carbon);
+  background:var(--crema);
+  overflow-x:hidden;
+  line-height:1.55;
+}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:"Baloo 2","Fredoka",sans-serif;line-height:1.1}
+a{text-decoration:none;color:inherit}
+
+/* ===== Papel picado ===== */
+.papel{position:fixed;top:0;left:0;right:0;height:22px;z-index:60;pointer-events:none}
+.papel-row{
+  height:100%;
+  background:repeating-linear-gradient(90deg,var(--amarillo) 0 26px, var(--naranja) 26px 52px, #FFD84D 52px 78px, #FFB43A 78px 104px);
+  mask:radial-gradient(circle at 13px 22px, transparent 7px, #000 7.5px);
+  mask-size:26px 100%;
+  opacity:.95;animation:papelWave 6s ease-in-out infinite;
+}
+@keyframes papelWave{50%{transform:translateY(2px)}}
+
+/* ===== Floaties ===== */
+.floaties{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.floatie{position:absolute;top:-8vh;left:var(--x);font-size:calc(1.8rem * var(--s));opacity:.16;animation:floatDown 16s linear infinite;animation-delay:var(--d)}
+@keyframes floatDown{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(115vh) rotate(320deg)}}
+
+/* ===== NAV ===== */
+.nav{
+  position:sticky;top:22px;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.55rem 1.2rem;margin:.6rem auto 0;max-width:1150px;
+  background:rgba(255,251,239,.88);backdrop-filter:blur(10px);
+  border:2px solid var(--amarillo);border-radius:60px;box-shadow:var(--sombra);
+}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:"Luckiest Guy",cursive;font-size:1.35rem;letter-spacing:.5px}
+.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.brand-name{color:var(--carbon)}
+.nav-links{display:flex;align-items:center;gap:1.3rem;font-weight:600}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--naranja)}
+.nav-cta{background:var(--carbon);color:#fff;padding:.5rem 1rem;border-radius:40px;transition:transform .2s}
+.nav-cta:hover{transform:scale(1.06);color:#fff}
+@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;text-align:center;padding:3rem 1.2rem 6rem;z-index:1}
+.hero-inner{max-width:820px;margin:0 auto;position:relative}
+.hero-logo{width:min(230px,54vw);height:auto;margin:0 auto 1rem;border-radius:50%;filter:drop-shadow(0 14px 18px rgba(150,105,0,.28));animation:mascotBob 3.4s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+.hero-tag{display:inline-block;background:var(--amarillo-suave);color:var(--carbon-soft);border:2px dashed var(--naranja);padding:.4rem 1rem;border-radius:40px;font-weight:600;font-size:.9rem;margin-bottom:1.2rem}
+.hero-tag.dark{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.5);color:#fff}
+.hero-title{font-family:"Luckiest Guy",cursive;font-size:clamp(3rem,11vw,6.5rem);letter-spacing:2px;margin-bottom:.4rem}
+.hero-title .pop{display:inline-block;color:var(--carbon);animation:bounceLetter 2.4s ease-in-out infinite}
+.pop1{color:var(--naranja)}.pop2{animation-delay:.1s}.pop3{animation-delay:.2s;color:var(--naranja)}.pop4{animation-delay:.3s}.pop5{animation-delay:.4s;color:var(--naranja)}
+@keyframes bounceLetter{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
+.hero-title-2{display:inline-block;font-size:clamp(1.6rem,5vw,3rem);color:var(--carbon);background:var(--amarillo);padding:.05em .4em;border-radius:14px;transform:rotate(-2deg);box-shadow:var(--sombra)}
+.only-mobile{display:none}
+@media(max-width:600px){.only-mobile{display:block}}
+.hero-sub{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:640px;margin:1.4rem auto 2rem;color:var(--carbon-soft)}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.wave{position:absolute;bottom:-1px;left:0;right:0;height:70px;background:var(--amarillo);mask:radial-gradient(60px 70px at 50% 0,transparent 68px,#000 69px) repeat-x;mask-size:120px 70px}
+
+/* ===== Botones ===== */
+.btn{display:inline-block;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.05rem;padding:.85rem 1.7rem;border-radius:50px;cursor:pointer;border:none;transition:transform .18s, box-shadow .18s}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--carbon);color:#fff;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 13px 0 rgba(0,0,0,.18)}
+.btn-ghost{background:#fff;color:var(--carbon);border:2px solid var(--carbon)}
+.btn-ghost:hover{transform:translateY(-3px)}
+.btn-big{width:100%;font-size:1.2rem;padding:1.1rem}
+.btn.small{font-size:.95rem;padding:.65rem 1.2rem;box-shadow:none;margin-top:.9rem}
+
+/* ===== Marquee ===== */
+.marquee{background:var(--amarillo);overflow:hidden;padding:.7rem 0;border-top:3px solid var(--carbon);border-bottom:3px solid var(--carbon)}
+.marquee-track{display:inline-flex;gap:2.2rem;white-space:nowrap;animation:scrollX 26s linear infinite;font-family:"Luckiest Guy",cursive;font-size:1.15rem;letter-spacing:1px}
+.marquee-track span{color:var(--carbon)}
+@keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== Secciones ===== */
+.section{max-width:1150px;margin:0 auto;padding:4.5rem 1.2rem;position:relative;z-index:1}
+.section-head{text-align:center;max-width:640px;margin:0 auto 2.6rem}
+.section-title{font-size:clamp(2rem,5.5vw,3.2rem);margin-bottom:.6rem}
+.section-desc{color:var(--carbon-soft);font-size:1.1rem}
+
+/* ===== Menu grid ===== */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
+.mcard{background:#fff;border-radius:var(--radio);padding:1.7rem 1.6rem;border:2px solid var(--amarillo);box-shadow:var(--sombra);transition:transform .22s, box-shadow .22s;position:relative;overflow:hidden}
+.mcard::before{content:"";position:absolute;top:-40px;right:-40px;width:110px;height:110px;background:var(--amarillo-suave);border-radius:50%;z-index:0}
+.mcard>*{position:relative;z-index:1}
+.mcard:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(150,105,0,.24)}
+.mcard-wide{grid-column:1/-1}
+.mcard-title{font-size:1.35rem;color:var(--carbon);margin-bottom:.7rem;padding-bottom:.5rem;border-bottom:3px dotted var(--amarillo)}
+.mcard-title.mt{margin-top:1.3rem}
+.mcard-note{font-size:.85rem;color:var(--naranja);font-weight:600;margin:-.4rem 0 .6rem}
+.mcard-note.right{text-align:right;color:var(--carbon-soft);margin-top:.8rem}
+.mlist{list-style:none;display:grid;gap:.5rem}
+.mlist li{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-size:1.02rem}
+.mlist li span{position:relative;padding-right:.3rem}
+.mlist li b{color:var(--rosa);font-family:"Baloo 2",sans-serif;white-space:nowrap;font-size:.98rem}
+.mlist-2col{grid-template-columns:1fr}
+@media(min-width:680px){.mlist-2col{grid-template-columns:1fr 1fr;gap:.5rem 2rem}}
+.combo-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
+.combo-chip{background:var(--amarillo);color:var(--carbon);font-weight:600;padding:.5rem 1rem;border-radius:30px;font-size:.95rem}
+.combo-chip b{color:var(--rosa);font-family:"Baloo 2",sans-serif}
+
+/* ===== Salsas ===== */
+.salsas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.6rem;background:var(--carbon);border-radius:var(--radio);padding:2rem;color:#fff}
+.salsa-block h4{font-size:1.15rem;color:var(--amarillo);margin-bottom:.4rem}
+.salsa-block p{color:rgba(255,255,255,.85);font-size:.98rem}
+
+/* ===== Eventos / Catering ===== */
+.catering{background:linear-gradient(135deg,var(--naranja),var(--amarillo));border-radius:40px;color:#fff;max-width:1150px;margin:2rem auto;overflow:hidden}
+.catering-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+@media(max-width:820px){.catering-inner{grid-template-columns:1fr}}
+.catering .section-title{color:#fff}
+.catering .section-desc{color:rgba(255,255,255,.92)}
+.catering-text{text-align:left}
+.perks{list-style:none;margin:1.6rem 0;display:grid;gap:.7rem}
+.perks li{display:flex;align-items:center;gap:.6rem;font-weight:500;font-size:1.05rem}
+.catering-visual{position:relative;display:grid;place-items:center;min-height:280px}
+.photo-frame{width:min(340px,80%);aspect-ratio:1;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(120,70,0,.4);transform:rotate(-3deg);animation:frameBob 5s ease-in-out infinite}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+@keyframes frameBob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-12px)}}
+.orbit{position:absolute;font-size:2rem}
+.orbit1{top:2%;left:12%;animation:orbFloat 4s ease-in-out infinite}
+.orbit2{bottom:6%;left:6%;animation:orbFloat 4s ease-in-out infinite .8s}
+.orbit3{top:10%;right:8%;animation:orbFloat 4s ease-in-out infinite 1.6s}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* ===== Booking form ===== */
+.booking{max-width:820px;margin:0 auto;background:#fff;border:2px solid var(--amarillo);border-radius:var(--radio);box-shadow:var(--sombra);padding:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:640px){.booking{grid-template-columns:1fr;padding:1.4rem}}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field-full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font-family:"Fredoka",sans-serif;font-size:1rem;padding:.8rem 1rem;border:2px solid #F0E2B8;border-radius:14px;background:var(--crema);color:var(--carbon);transition:border-color .2s, box-shadow .2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 4px rgba(255,154,23,.18)}
+.field input.invalid{border-color:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.15)}
+.form-note{font-size:.82rem;color:var(--carbon-soft);margin-top:.7rem;text-align:center}
+
+/* ===== Ubicacion ===== */
+.ubi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.ubi-card{background:#fff;border:2px solid var(--amarillo);border-radius:var(--radio);padding:1.8rem;box-shadow:var(--sombra)}
+.ubi-card h3{font-size:1.3rem;margin-bottom:.7rem}
+.ubi-card p{color:var(--carbon-soft)}
+.ubi-card p+p{margin-top:.6rem}
+.muted{color:#B79A63;font-size:.9rem}
+.socials{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.socials a{background:var(--amarillo-suave);padding:.4rem .9rem;border-radius:30px;font-weight:600;transition:transform .2s}
+.socials a:hover{transform:translateY(-2px);color:var(--naranja)}
+
+/* ===== Footer ===== */
+.footer{text-align:center;padding:3.5rem 1.2rem;background:var(--carbon);color:#fff}
+.footer-logo{width:70px;height:70px;border-radius:50%;margin:0 auto 1rem;animation:wiggle 3s ease-in-out infinite}
+.footer-name{font-family:"Luckiest Guy",cursive;font-size:2rem;letter-spacing:1px}
+.footer-slogan{color:var(--amarillo);font-weight:600;font-size:1.1rem}
+.footer-small{color:rgba(255,255,255,.6);font-size:.9rem;margin-top:.6rem}
+
+/* ===== WhatsApp float ===== */
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+/* ===== Reveal ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Confetti ===== */
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
